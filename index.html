@@ -1,0 +1,198 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>danielle beetge · product designer</title>
+<meta name="description" content="Danielle Beetge is a product designer in Johannesburg. Case studies in global payroll, employer of record, design systems and university admissions software.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Danielle Beetge · Product designer">
+<meta property="og:description" content="Case studies in global payroll, employer of record, design systems and university admissions software.">
+<meta property="og:url" content="https://daniellebeetge.github.io/danielle-portfolio/">
+<meta property="og:image" content="https://daniellebeetge.github.io/danielle-portfolio/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Danielle Beetge, product designer: portfolio homepage">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="claude:search" content="A product designer's portfolio site with a work index of case studies, an about page and a contact form. Visitors browse projects as large type rows, open case studies with problem, process and outcome tabs, and download a CV. Bold lowercase display type on paper, with flat orange, mint, lime and navy colour fields.">
+<link rel="stylesheet" href="styles.css">
+<script defer src="https://cdn.jsdelivr.net/npm/react@18.3.1/umd/react.production.min.js" integrity="sha384-DGyLxAyjq0f9SPpVevD6IgztCFlnMF6oW/XQGmfe+IsZ8TqEiDrcHkMLKI6fiB/Z" crossorigin="anonymous"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/react-dom@18.3.1/umd/react-dom.production.min.js" integrity="sha384-gTGxhz21lVGYNMcdJOyq01Edg0jhn/c22nsx0kyqP0TxaV5WVdsSH1fSDUf5YJj1" crossorigin="anonymous"></script>
+<script defer src="components/bundle.js"></script>
+<style>
+/* Type, radii, the squircle scale and --c-mid now ship in the design system's
+   own tokens; this kit adds nothing but layout. */
+:root{ --squircle:var(--radius-squircle) }
+body{margin:0;background:var(--surface-page);overflow-x:hidden}
+.wrap{max-width:1320px;margin:0 auto;padding-inline:40px}
+.blk{font-family:var(--font-black);font-weight:400;letter-spacing:-.055em;line-height:.85;text-transform:lowercase;margin:0}
+.mono{font:var(--type-label);letter-spacing:.16em;text-transform:uppercase}
+.two{display:grid;grid-template-columns:1.05fr .95fr;gap:56px;align-items:center}
+.marq{display:flex;gap:40px;white-space:nowrap;animation:drift 38s linear infinite;will-change:transform}
+@keyframes drift{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+.row-i{position:relative;display:grid;grid-template-columns:64px 1fr 190px 90px 52px;gap:24px;align-items:center;
+  padding:26px 28px;border-top:1px solid var(--border-subtle);text-decoration:none;border-bottom:none;color:var(--text-primary);
+  transition:background-color .28s var(--ease-out),color .28s var(--ease-out)}
+.row-i:last-of-type{border-bottom:1px solid var(--border-subtle)}
+.row-i:hover,.row-i:focus-visible{background:var(--tone,var(--surface-inverse));color:var(--text-primary)}
+.row-i:hover .dim{color:var(--text-primary)}
+.row-i:hover .thumb{opacity:1;transform:translate(0,-50%) rotate(-3deg)}
+.row-i:hover .go{background:var(--surface-inverse);color:var(--c-lime-200);border-color:transparent}
+.thumb{position:absolute;right:430px;top:50%;width:230px;height:140px;border-radius:16px;overflow:hidden;border:5px solid var(--surface-page);box-sizing:border-box;
+  opacity:0;transform:translate(24px,-50%) rotate(-3deg);transition:opacity .3s var(--ease-out),transform .45s var(--ease-out);pointer-events:none;z-index:2}
+.go{width:44px;height:44px;border-radius:999px;border:1px solid currentColor;display:inline-flex;align-items:center;justify-content:center;transition:all .28s var(--ease-out)}
+.pillrow{display:flex}
+.pillrow>a{width:46px;height:46px;border-radius:999px;border:1px solid var(--border-strong);display:inline-flex;align-items:center;justify-content:center;
+  font:var(--type-meta);background:var(--surface-page);margin-left:-10px;text-decoration:none;color:var(--text-primary);transition:all .2s var(--ease-standard)}
+.pillrow>a:first-child{margin-left:0}
+.pillrow>a:hover{background:var(--c-orange-500);border-color:transparent;transform:translateY(-3px)}
+.rail{position:fixed;right:10px;bottom:96px;transform:rotate(90deg);transform-origin:100% 100%;z-index:20;pointer-events:none;mix-blend-mode:difference;color:#fff}
+.prog{position:fixed;top:0;left:0;height:3px;background:var(--c-orange-500);z-index:30}
+/* Micro-interactions: fast and unshowy: 220ms for state changes, 700ms for reveals, 60ms between siblings.
+   No bounce, spring, parallax or cursor-following. Everything here is off under reduced motion. */
+.navrow{position:relative}
+.navpill,.tabbar{position:absolute;left:0;top:0;border-radius:999px;background:var(--surface-inverse);pointer-events:none}
+.tabbar{top:auto;bottom:0;height:2px;border-radius:0;background:var(--c-orange-500)}
+.navpill.anim,.tabbar.anim{transition:transform 220ms var(--ease-out),width 220ms var(--ease-out),opacity 220ms var(--ease-out)}
+.turn{transition:transform 220ms var(--ease-out)}
+button:hover .turn,button:focus-visible .turn{transform:rotate(45deg)}
+html.rv [data-reveal]{transition:var(--transition-reveal)}
+html.rv [data-reveal]:not(.in){opacity:0;transform:translateY(12px)}
+html.rv .rows[data-reveal],html.rv .rows[data-reveal]:not(.in){opacity:1;transform:none;transition:none}
+html.rv .rows:not(.in) .row-i{opacity:0}
+html.rv .rows.in .row-i{animation:row-in 420ms var(--ease-out) both;animation-delay:calc(var(--i) * 60ms)}
+@keyframes row-in{from{opacity:0;transform:translateY(12px)}}
+@media (hover:hover) and (min-width:901px){
+  .row-i .out{opacity:0;transform:translateY(8px);transition:opacity 220ms var(--ease-out),transform 220ms var(--ease-out)}
+  .row-i:hover .out,.row-i:focus-visible .out{opacity:1;transform:none}
+}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+@media (prefers-reduced-motion:reduce){
+  html.rv [data-reveal]:not(.in),html.rv .rows:not(.in) .row-i{opacity:1;transform:none}
+}
+/* Project tiles, as hellodani.co: a wide card with two framed screens (or three phones), beside a shape or photo tile
+   and a company tile. Hover fills the card with the project's colour, eases the screens apart and reveals the outcome. */
+.tiles{display:flex;flex-direction:column;gap:16px}
+.pt{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:16px;--h:440px}
+.pt.flip{grid-template-columns:minmax(0,1fr) minmax(0,2fr)}
+.pt.flip .pt-side{order:-1}
+.pt-main{position:relative;display:flex;flex-direction:column;min-height:var(--h);border-radius:var(--radius-card);background:var(--surface-sunken);color:var(--text-primary);text-decoration:none;overflow:hidden;transition:background-color 220ms var(--ease-out)}
+.pt-main:hover,.pt-main:focus-visible{background:var(--tone)}
+.pt-art{position:relative;flex:1;min-height:280px}
+.pt-shot{position:absolute;display:block;border:6px solid var(--surface-page);border-radius:18px;overflow:hidden;background:var(--surface-page);transition:transform 420ms var(--ease-out)}
+.pt-shot img{display:block;width:100%;height:auto;max-height:inherit;object-fit:cover;object-position:left top}
+.pt-shot.back{max-height:250px}.pt-shot.front{max-height:220px}.pt-shot.front.tall{max-height:300px}
+.pt-shot.back{left:7%;top:38px;width:62%;transform:rotate(-3deg)}
+.pt-shot.front{right:6%;top:92px;width:36%;transform:rotate(3deg)}
+.pt-shot.front.tall{right:11%;top:26px;width:19%;border-radius:24px}
+.pt-main:hover .pt-shot.back,.pt-main:focus-visible .pt-shot.back{transform:translate(-10px,-6px) rotate(-4deg)}
+.pt-main:hover .pt-shot.front,.pt-main:focus-visible .pt-shot.front{transform:translate(10px,6px) rotate(4deg)}
+.pt-phones{display:flex;justify-content:center;align-items:flex-start;padding-top:30px}
+.pt-phone{position:relative;display:block;width:21%;margin:0 -1%;border:5px solid var(--c-ink-800);border-radius:24px;overflow:hidden;background:var(--c-ink-800);transition:transform 420ms var(--ease-out)}
+.pt-phone img{display:block;width:100%;height:auto}
+.pt-phone:nth-of-type(1){transform:translateY(22px) rotate(-6deg)}
+.pt-phone:nth-of-type(2){z-index:1}
+.pt-phone:nth-of-type(3){transform:translateY(22px) rotate(6deg)}
+.pt-main:hover .pt-phone:nth-of-type(1),.pt-main:focus-visible .pt-phone:nth-of-type(1){transform:translate(-14px,16px) rotate(-8deg)}
+.pt-main:hover .pt-phone:nth-of-type(3),.pt-main:focus-visible .pt-phone:nth-of-type(3){transform:translate(14px,16px) rotate(8deg)}
+.pt-badge{position:absolute;left:22px;top:20px;z-index:3;padding:7px 12px;border-radius:999px;background:var(--surface-inverse);color:var(--c-lime-200);font-weight:700}
+.pt-fig{display:flex;flex-direction:column;justify-content:center;gap:14px;padding:44px 30px 0}
+.pt-num{font-size:clamp(54px,7vw,104px);line-height:.9}
+.pt-line{font-size:clamp(30px,3.4vw,46px);line-height:.95;max-width:16ch}
+.pt-cap{position:relative;z-index:4;display:flex;align-items:flex-end;justify-content:space-between;gap:20px;padding:18px 26px 24px;background:linear-gradient(transparent,var(--surface-sunken) 30%);transition:background 220ms var(--ease-out)}
+.pt-main:hover .pt-cap,.pt-main:focus-visible .pt-cap{background:var(--tone)}
+.pt-txt{display:flex;flex-direction:column;gap:6px;min-width:0}
+.pt-title{font-size:clamp(26px,2.6vw,34px);line-height:.95}
+.pt-out{font:var(--type-body-sm);max-width:46ch}
+.pt-main:hover .dim,.pt-main:focus-visible .dim{color:var(--text-primary)}
+.pt-cap .go{flex:none;width:44px;height:44px;border-radius:999px;display:inline-flex;align-items:center;justify-content:center;border:1px solid currentColor;transition:background-color 220ms var(--ease-out),color 220ms var(--ease-out),border-color 220ms var(--ease-out)}
+.pt-main:hover .go,.pt-main:focus-visible .go{background:var(--surface-inverse);color:var(--c-lime-200);border-color:transparent}
+.pt-side{display:grid;grid-template-rows:1fr 1fr;gap:16px;min-height:var(--h)}
+.pt-sq{border-radius:var(--radius-card);overflow:hidden;display:flex;align-items:center;justify-content:center;min-height:0}
+.pt-shape svg{width:46%;height:auto}
+.pt-photo{position:relative}
+.pt-photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.pt-co{background:var(--surface-sunken)}
+.pt-co img{width:44%;max-height:40%;object-fit:contain}
+.pt-co .blk{font-size:clamp(20px,2vw,28px);text-align:center;padding:0 16px}
+html.rv .tiles[data-reveal],html.rv .tiles[data-reveal]:not(.in){opacity:1;transform:none;transition:none}
+html.rv .tiles:not(.in) .pt{opacity:0}
+html.rv .tiles.in .pt{animation:row-in 420ms var(--ease-out) both;animation-delay:calc(var(--i) * 60ms)}
+@media (hover:hover) and (min-width:901px){
+  .pt-out{opacity:0;transform:translateY(8px);transition:opacity 220ms var(--ease-out),transform 220ms var(--ease-out)}
+  .pt-main:hover .pt-out,.pt-main:focus-visible .pt-out{opacity:1;transform:none}
+}
+@media (max-width:900px){
+  .pt,.pt.flip{grid-template-columns:minmax(0,1fr);--h:auto}
+  .pt.flip .pt-side{order:0}
+  .pt-main{min-height:400px}
+  .pt-side{grid-template-rows:none;grid-template-columns:1fr 1fr;min-height:0}
+  .pt-sq{aspect-ratio:1}
+}
+@media (max-width:560px){
+  .pt-art{min-height:230px}
+  .pt-shot.back{left:5%;top:30px;width:72%}
+  .pt-shot.front{top:76px;width:42%}
+  .pt-shot.front.tall{width:26%}
+  .pt-phone{width:28%}
+}
+@media (prefers-reduced-motion:reduce){ html.rv .tiles:not(.in) .pt{opacity:1} }
+/* shared grids used by the case study / about / contact screens */
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:24px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:28px}
+.prose{max-width:var(--measure-prose)}
+.hdr{display:flex;align-items:center;justify-content:space-between;gap:24px;height:82px}
+.mark{font-size:26px}
+.sq{position:relative;padding-left:70px;padding-bottom:26px}
+.sq-pad{padding:18px}
+.sq-media{border-radius:40px;overflow:hidden}
+.sq-notch{position:absolute;left:0;bottom:0;width:150px;height:150px;background:var(--surface-page);border-radius:999px}
+.sq-open{position:absolute;left:20px;bottom:20px;width:110px;height:110px}
+.sq-discs{position:absolute;left:-8px;top:70px;display:flex;flex-direction:column;gap:12px}
+.sq-disc{width:78px;height:78px;border:5px solid var(--surface-page)}
+.sq-meta{position:absolute;top:34px;right:34px;writing-mode:vertical-rl}
+.close-btn{width:168px;height:168px}
+.statrow{display:flex;gap:56px;flex-wrap:wrap}
+.navrow{display:flex;align-items:center;gap:6px}
+.footmark{font-size:clamp(64px,17vw,260px)}
+
+@media (max-width:1080px){.two{gap:40px}}
+.strengths-wide{display:flex}.strengths-narrow{display:none}
+@media (max-width:900px){
+  .strengths-wide{display:none}.strengths-narrow{display:flex}
+  .two{grid-template-columns:1fr;gap:34px}
+  .row-i{grid-template-columns:44px 1fr 52px;gap:14px;padding:20px 16px}
+  .row-i .hide{display:none}.thumb{display:none}.rail{display:none}
+  .sq{padding-left:56px;padding-bottom:20px;max-width:520px}
+  .sq-notch{width:118px;height:118px}
+  .sq-open{width:88px;height:88px;left:16px;bottom:16px}
+  .sq-disc{width:60px;height:60px;border-width:4px}
+  .sq-discs{left:-6px;top:48px}
+  .close-btn{width:128px;height:128px}
+  .statrow{gap:32px}
+}
+@media (max-width:760px){
+  .wrap{padding-inline:20px}
+  .hdr{height:auto;padding-block:14px;flex-wrap:wrap;gap:14px}
+  .mark{font-size:22px}
+  .navrow{gap:4px;flex:1;justify-content:flex-end}
+  .no-sm{display:none!important}
+  .sq{padding-left:44px;margin-inline:auto}
+  .sq-pad{padding:12px}
+  .sq-media{border-radius:28px}
+  .sq-notch{width:96px;height:96px}
+  .sq-open{width:74px;height:74px;left:12px;bottom:12px}
+  .sq-meta{top:22px;right:22px}
+  .sq-discs{display:none}
+  .statrow{gap:24px}
+  .prog{height:2px}
+}
+@media (max-width:560px){
+  .row-i{grid-template-columns:36px 1fr 40px;padding:16px 10px}
+  .close-btn{width:104px;height:104px}
+}
+</style>
+</head><body><div id="root"></div>
+<script defer src="data.js"></script>
+<script defer src="parts.js"></script>
+<script defer src="screen-home.js"></script>
+<script defer src="screen-case.js"></script>
+<script defer src="screen-contact.js"></script>
+<script defer src="screen-about.js"></script>
+<script defer src="app.js"></script>
+</body></html>

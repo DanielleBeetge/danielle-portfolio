@@ -1,0 +1,12 @@
+:root {
+  /* Flat by default: structure comes from 1px ink borders and flat colour blocks.
+     Shadows are reserved for things that genuinely float. */
+  --shadow-none: none;
+  --shadow-raised: 0 1px 2px rgba(22, 35, 58, 0.06);
+  --shadow-overlay: 0 12px 32px -8px rgba(22, 35, 58, 0.18);
+  --shadow-focus: 0 0 0 3px rgba(255, 101, 28, 0.32);
+  --shadow-inset-hairline: inset 0 0 0 1px var(--border-subtle);
+
+  --blur-scrim: blur(8px); /* @kind other */
+  --scrim: rgba(11, 19, 32, 0.42);
+}

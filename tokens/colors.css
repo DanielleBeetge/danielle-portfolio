@@ -1,0 +1,89 @@
+:root {
+  /* --- Base palette: the four brand colours --- */
+  --c-ink: #16233a;
+  --c-mint: #9ad0c2;
+  --c-lime: #ecf4d6;
+  --c-orange: #ff651c;
+
+  /* --- Ink ramp (navy, the only neutral family) --- */
+  --c-ink-900: #0b1320;
+  --c-ink-800: #16233a;
+  --c-ink-600: #33456a;
+  --c-ink-400: #667695;
+  --c-ink-300: #93a0b7;
+  --c-ink-200: #c3cad8;
+  --c-ink-100: #e2e6ed;
+  --c-ink-050: #f1f3f7;
+
+  /* --- Mint ramp --- */
+  --c-mint-700: #4f8b7d;
+  --c-mint-500: #77b8a8;
+  --c-mint-400: #9ad0c2;
+  --c-mint-200: #c6e5dc;
+  --c-mint-100: #e4f2ee;
+
+  /* --- Lime ramp --- */
+  --c-lime-400: #d5e5a8;
+  --c-lime-300: #e1ebc2;
+  --c-lime-200: #ecf4d6;
+  --c-lime-100: #f5f9e9;
+
+  /* --- Orange ramp --- */
+  --c-orange-700: #c73f00;
+  --c-orange-600: #e64f0a;
+  --c-orange-500: #ff651c;
+  --c-orange-300: #ffa484;
+  --c-orange-200: #ffd0bb;
+  --c-orange-100: #ffe8de;
+
+  /* --- Mid-value bridge between mint and navy --- */
+  --c-mid: #6f9f93;
+
+  /* --- Paper --- */
+  --c-paper: #fbfcf8;
+  --c-white: #ffffff;
+
+  /* --- Semantic: text --- */
+  --text-primary: var(--c-ink-800);
+  --text-secondary: var(--c-ink-400);
+  --text-muted: var(--c-ink-300);
+  --text-accent: var(--c-orange-500);
+  --text-inverse: var(--c-paper);
+  --text-on-mint: var(--c-ink-800);
+  --text-on-lime: var(--c-ink-800);
+  --text-on-orange: var(--c-ink-800); /* navy on #FF651C = 5.39:1; white would be 2.93:1 */
+
+  /* --- Semantic: surface --- */
+  --surface-page: var(--c-paper);
+  --surface-card: var(--c-white);
+  --surface-sunken: var(--c-ink-050);
+  --surface-lime: var(--c-lime-200);
+  --surface-mint: var(--c-mint-400);
+  --surface-mid: var(--c-mid);
+  --surface-inverse: var(--c-ink-800);
+  --surface-accent: var(--c-orange-500);
+  /* Orange fill that carries white text: #FF651C is too light for that. */
+  --surface-accent-strong: var(--c-orange-700);
+
+  /* --- Semantic: border --- */
+  --border-subtle: var(--c-ink-100);
+  --border-default: var(--c-ink-200);
+  --border-strong: var(--c-ink-800);
+  --border-accent: var(--c-orange-500);
+
+  /* --- Semantic: state --- */
+  --state-focus: var(--c-orange-500);
+  --state-hover-ink: var(--c-ink-600);
+  --state-hover-accent: var(--c-orange-600);
+  --state-press-accent: var(--c-orange-700);
+  --state-disabled-fg: var(--c-ink-300);
+  --state-disabled-bg: var(--c-ink-050);
+
+  /* --- Semantic: feedback --- */
+  --feedback-positive: var(--c-mint-700);
+  --feedback-positive-bg: var(--c-mint-100);
+  --feedback-critical: var(--c-orange-700);
+  --feedback-critical-bg: var(--c-orange-100);
+  --feedback-info: var(--c-ink-600);
+  --feedback-info-bg: var(--c-ink-050);
+}

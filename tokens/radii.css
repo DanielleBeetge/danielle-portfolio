@@ -1,0 +1,22 @@
+:root {
+  --radius-none: 0px;
+  --radius-xs: 2px;
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --radius-lg: 14px;
+  --radius-xl: 24px;
+  --radius-pill: 999px;
+
+  /* Pill-first: every button, tag and chip is fully rounded. */
+  --radius-control: var(--radius-pill);
+  /* Text fields keep a soft rectangle so they still read as editable. */
+  --radius-input: 16px;
+  --radius-card: 28px;
+  --radius-media: 28px;
+  --radius-chip: var(--radius-pill);
+  /* The signature shape: oversized soft square for hero and feature blocks. */
+  --radius-squircle: 56px;
+
+  --border-width: 1px;
+  --border-width-strong: 2px;
+}
