@@ -67,7 +67,7 @@ var PROJECTS = [{
   company: "Adapt IT",
   year: "2024",
   months: "2024",
-  role: "Product designer → team lead",
+  role: "Product designer",
   team: "Adapt IT product team · procurement teams",
   tone: "mint",
   outcome: "Pen-and-paper asset logs, replaced by a phone",
@@ -87,7 +87,7 @@ var PROJECTS = [{
   company: "Adapt IT",
   year: "2023",
   months: "2023",
-  role: "Product designer → team lead",
+  role: "Product designer",
   team: "Adapt IT product team · university staff",
   tone: "lime",
   outcome: "Applying: ~4 hours → ~4 minutes",
@@ -107,7 +107,7 @@ var PROJECTS = [{
   company: "Adapt IT",
   year: "2024",
   months: "2024",
-  role: "Product designer → team lead",
+  role: "Product designer",
   team: "Adapt IT product team · admissions teams",
   tone: "accent",
   outcome: "Selection: 6 months → ~1 month",
@@ -119,7 +119,7 @@ var PROJECTS = [{
   process: [["01", "Admissions workflow", "Mapped how selection actually ran."], ["02", "Live visibility", "Surfaced applications in real time."], ["03", "Validate with teams", "Confirmed the right applicants rose to the top."], ["04", "Roadmap", "Joined roadmap planning as scope grew."]],
   outcomeTitle: "six months to one",
   stats: [["6 → ~1", "Months to select", "Selection cycle"], ["Real-time", "Application visibility", "Was paper-based"]],
-  note: "I moved from individual contributor to team lead during this work."
+  note: "One of two Student Information System products designed at Adapt IT."
 }, {
   slug: "studio",
   title: "Daxagon design studio",

@@ -4,7 +4,7 @@ function AboutV3() {
   const C = window.CONTACT;
   const jobs = [
     ["Playroll","Product designer · Johannesburg (hybrid)","Jan 2025 – present"],
-    ["Adapt IT Holdings","Product designer → team lead · Midrand","Jun 2022 – Jan 2025"],
+    ["Adapt IT Holdings","Product designer · Midrand","Jun 2022 – Jan 2025"],
     ["Flint Studio","Digital designer · joined permanently after contract work · Johannesburg","Feb 2021 – Jun 2022"],
     ["Daxagon","Owner & digital designer · contract work for Flint Studio · Johannesburg","Jun 2017 – Jan 2021"],
     ["Earlier","O'Brien Design, DSSA & Vega School, Caxton Magazines, Breeze Website Designers","2015 – 2017"],
