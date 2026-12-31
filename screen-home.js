@@ -166,7 +166,7 @@ function Featured({
     className: "wrap",
     "data-reveal": true,
     style: {
-      marginTop: -64,
+      marginTop: "clamp(-64px,-6vw,-52px)",
       position: "relative",
       zIndex: 3
     }

@@ -12,7 +12,7 @@ function Showcase({ p, next, onOpen, onNav }) {
             display:"inline-flex", alignItems:"center", gap:"var(--space-3)", font:"var(--type-ui-sm)", color:"var(--c-mint-400)", cursor:"pointer" }}>
             <Icon name="arrow-left" size={16} /> All work
           </button>
-          <Display size={56} tone="inverse" style={{ marginTop:"var(--space-6)", maxWidth:"20ch" }}>{p.summary}</Display>
+          <Display size="clamp(32px,8.5vw,56px)" tone="inverse" style={{ lineHeight:1.08, marginTop:"var(--space-6)", maxWidth:"20ch" }}>{p.summary}</Display>
         </div>
       </header>
 
@@ -60,6 +60,13 @@ function CaseStudy({ slug, onOpen, onNav }) {
   const sections = ["Problem", "Process", "Outcome"];
   const [tab, setTab] = React.useState("Problem");
   React.useEffect(() => setTab("Problem"), [slug]);
+  const barRef = React.useRef(null);
+  /* The bar stays pinned, so a tab picked mid-page should open at its start, not wherever the last one was scrolled to. */
+  const pick = (s) => {
+    setTab(s);
+    const b = barRef.current, top = b.parentElement.getBoundingClientRect().top + window.scrollY + b.previousElementSibling.offsetHeight - parseFloat(getComputedStyle(b).top);
+    if (window.scrollY > top) window.scrollTo(0, top);
+  };
   const [tabsRef, bar, ready] = useSlide('[aria-selected="true"]', tab);
   if (p.kind === "showcase") return <Showcase p={p} next={next} onOpen={onOpen} onNav={onNav} />;
   return (
@@ -70,7 +77,7 @@ function CaseStudy({ slug, onOpen, onNav }) {
             display:"inline-flex", alignItems:"center", gap:"var(--space-3)", font:"var(--type-ui-sm)", color:"var(--c-mint-400)", cursor:"pointer" }}>
             <Icon name="arrow-left" size={16} /> All work
           </button>
-          <Display size={56} tone="inverse" style={{ marginTop:"var(--space-6)", maxWidth:"20ch" }}>{p.summary}</Display>
+          <Display size="clamp(32px,8.5vw,56px)" tone="inverse" style={{ lineHeight:1.08, marginTop:"var(--space-6)", maxWidth:"20ch" }}>{p.summary}</Display>
           {/* Impact first, for readers who never open the Outcome tab */}
           <div style={{ display:"flex", flexWrap:"wrap", gap:"var(--space-5) var(--space-8)", marginTop:"var(--space-7)" }}>
             {(p.stats || []).filter(([v]) => !/\[/.test(v)).slice(0, 3).map(([v, l]) => (
@@ -91,20 +98,20 @@ function CaseStudy({ slug, onOpen, onNav }) {
         </div>
       </header>
 
-      <div style={{ position:"sticky", top:0, zIndex:2, background:"var(--surface-page)", boxShadow:"var(--shadow-raised)" }}>
-        <div className="wrap" style={{ display:"flex", alignItems:"center", justifyContent:"space-between", gap:"var(--space-6)", flexWrap:"wrap" }}>
-          <div role="tablist" aria-label="Case study sections" ref={tabsRef} style={{ position:"relative", display:"flex", gap:"var(--space-7)" }}>
+      <div ref={barRef} style={{ position:"sticky", top:"var(--hdr-h, 82px)", zIndex:2, background:"var(--surface-page)", boxShadow:"var(--shadow-raised)" }}>
+        <div className="wrap casebar">
+          <div role="tablist" aria-label="Case study sections" ref={tabsRef} className="casetabs">
             <span aria-hidden="true" className={"tabbar" + (ready ? " anim" : "")}
               style={bar ? { transform:"translateX(" + bar.x + "px)", width:bar.w, opacity: bar.off ? 0 : 1 } : { opacity:0 }}></span>
             {sections.map((s) => (
               <button key={s} role="tab" id={"tab-"+s} aria-selected={tab===s} aria-controls={"panel-"+s}
-                onClick={() => setTab(s)}
+                onClick={() => pick(s)}
                 style={{ appearance:"none", background:"none", border:"none", padding:"var(--space-5) 0",
                   borderBottom:"2px solid transparent",
                   font:"var(--type-ui)", color:tab===s?"var(--text-primary)":"var(--text-secondary)", cursor:"pointer" }}>{s}</button>
             ))}
           </div>
-          <Button size="sm" variant="outline" iconAfter="arrow-right" onClick={() => onOpen(next.slug)}>Next: {next.title}</Button>
+          <Button size="sm" variant="outline" iconAfter="arrow-right" aria-label={"Next: " + next.title} onClick={() => onOpen(next.slug)}><span>Next<span className="next-t">: {next.title}</span></span></Button>
         </div>
       </div>
 

@@ -72,7 +72,7 @@ function Shot({ id, tone = "mint", ratio = "4 / 3", label, radius = "var(--radiu
   const bg = { mint:"var(--surface-mint)", mid:"var(--c-mid)", ink:"var(--surface-inverse)",
     accent:"var(--surface-accent)", sunken:"var(--surface-sunken)", lime:"var(--surface-lime)" }[tone] || "var(--surface-mint)";
   return (
-    <div style={{ position:"relative", aspectRatio:ratio, borderRadius:radius, overflow:"hidden", background:bg, width:"100%", height:"100%" }}>
+    <div className={img && img.size ? "shot-whole" : undefined} style={{ "--whole": img && img.size, position:"relative", aspectRatio:ratio, borderRadius:radius, overflow:"hidden", background:bg, width:"100%", height:"100%" }}>
       {clip ? <Clip src={clip} label={label} />
         : img ? <img src={img.src} alt={img.alt} loading={eager ? "eager" : "lazy"} fetchpriority={eager ? "high" : undefined} decoding="async" style={{ width:"100%", height:"100%", objectFit:img.fit || "cover", objectPosition: img.fit === "contain" ? "center" : pos, display:"block", padding: img.fit === "contain" ? "6% 0" : 0, boxSizing:"border-box" }} />
         : <div role="img" aria-label={label} style={{ width:"100%", height:"100%" }} />}
@@ -96,7 +96,7 @@ function BigStat({ plus, value, label, tone }) {
 }
 
 /* Full-bleed word marquee, clipped at both edges. */
-function Marquee({ word, tone = "ink", size = "clamp(48px,11vw,118px)" }) {
+function Marquee({ word, tone = "ink", size = "clamp(96px,11vw,118px)" }) {
   const inv = tone === "ink";
   const items = Array.from({ length: 10 }, (_, i) => i);
   return (

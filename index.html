@@ -137,6 +137,11 @@ html.rv .tiles.in .pt{animation:row-in 420ms var(--ease-out) both;animation-dela
 @media (prefers-reduced-motion:reduce){ html.rv .tiles:not(.in) .pt{opacity:1} }
 /* shared grids used by the case study / about / contact screens */
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:24px}
+/* once .grid is a single column, screenshots take their own shape instead of being cropped to 4:3 */
+@media (max-width:623px){.shot-whole{aspect-ratio:var(--whole)!important;border-radius:var(--radius-lg)!important}}
+.casebar{display:flex;align-items:center;justify-content:space-between;gap:var(--space-6);flex-wrap:wrap}
+.casetabs{position:relative;display:flex;gap:var(--space-7)}
+.next-t{white-space:pre}
 .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:28px}
 .prose{max-width:var(--measure-prose)}
 .hdr{display:flex;align-items:center;justify-content:space-between;gap:24px;height:82px}
@@ -186,6 +191,9 @@ html.rv .tiles.in .pt{animation:row-in 420ms var(--ease-out) both;animation-dela
   .prog{height:2px}
 }
 @media (max-width:560px){
+  .casebar{flex-wrap:nowrap;gap:12px}
+  .casetabs{gap:16px}
+  .next-t{display:none}
   .row-i{grid-template-columns:36px 1fr 40px;padding:16px 10px}
   .close-btn{width:104px;height:104px}
 }

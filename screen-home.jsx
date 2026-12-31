@@ -59,11 +59,11 @@ function Hero({ onOpen }) {
   );
 }
 
-/* FEATURED: a card that overlaps the marquee above it. */
+/* FEATURED: a card that overlaps the marquee above it. The overlap scales with the marquee type so the words still show on phones. */
 function Featured({ onOpen }) {
   return (
     <section style={{ background:"var(--surface-page)" }}>
-      <div className="wrap" data-reveal style={{ marginTop:-64, position:"relative", zIndex:3 }}>
+      <div className="wrap" data-reveal style={{ marginTop:"clamp(-64px,-6vw,-52px)", position:"relative", zIndex:3 }}>
         <div className="two" style={{ background:"var(--surface-mint)", borderRadius:"var(--squircle)",
           padding:"clamp(24px,4vw,44px)", alignItems:"end" }}>
           <div>

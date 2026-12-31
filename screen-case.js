@@ -37,9 +37,10 @@ function Showcase({
     name: "arrow-left",
     size: 16
   }), " All work"), React.createElement(Display, {
-    size: 56,
+    size: "clamp(32px,8.5vw,56px)",
     tone: "inverse",
     style: {
+      lineHeight: 1.08,
       marginTop: "var(--space-6)",
       maxWidth: "20ch"
     }
@@ -176,6 +177,13 @@ function CaseStudy({
   const sections = ["Problem", "Process", "Outcome"];
   const [tab, setTab] = React.useState("Problem");
   React.useEffect(() => setTab("Problem"), [slug]);
+  const barRef = React.useRef(null);
+  const pick = s => {
+    setTab(s);
+    const b = barRef.current,
+      top = b.parentElement.getBoundingClientRect().top + window.scrollY + b.previousElementSibling.offsetHeight - parseFloat(getComputedStyle(b).top);
+    if (window.scrollY > top) window.scrollTo(0, top);
+  };
   const [tabsRef, bar, ready] = useSlide('[aria-selected="true"]', tab);
   if (p.kind === "showcase") return React.createElement(Showcase, {
     p: p,
@@ -209,9 +217,10 @@ function CaseStudy({
     name: "arrow-left",
     size: 16
   }), " All work"), React.createElement(Display, {
-    size: 56,
+    size: "clamp(32px,8.5vw,56px)",
     tone: "inverse",
     style: {
+      lineHeight: 1.08,
       marginTop: "var(--space-6)",
       maxWidth: "20ch"
     }
@@ -264,31 +273,21 @@ function CaseStudy({
       color: "var(--text-inverse)"
     }
   }, v)))))), React.createElement("div", {
+    ref: barRef,
     style: {
       position: "sticky",
-      top: 0,
+      top: "var(--hdr-h, 82px)",
       zIndex: 2,
       background: "var(--surface-page)",
       boxShadow: "var(--shadow-raised)"
     }
   }, React.createElement("div", {
-    className: "wrap",
-    style: {
-      display: "flex",
-      alignItems: "center",
-      justifyContent: "space-between",
-      gap: "var(--space-6)",
-      flexWrap: "wrap"
-    }
+    className: "wrap casebar"
   }, React.createElement("div", {
     role: "tablist",
     "aria-label": "Case study sections",
     ref: tabsRef,
-    style: {
-      position: "relative",
-      display: "flex",
-      gap: "var(--space-7)"
-    }
+    className: "casetabs"
   }, React.createElement("span", {
     "aria-hidden": "true",
     className: "tabbar" + (ready ? " anim" : ""),
@@ -305,7 +304,7 @@ function CaseStudy({
     id: "tab-" + s,
     "aria-selected": tab === s,
     "aria-controls": "panel-" + s,
-    onClick: () => setTab(s),
+    onClick: () => pick(s),
     style: {
       appearance: "none",
       background: "none",
@@ -320,8 +319,11 @@ function CaseStudy({
     size: "sm",
     variant: "outline",
     iconAfter: "arrow-right",
+    "aria-label": "Next: " + next.title,
     onClick: () => onOpen(next.slug)
-  }, "Next: ", next.title))), React.createElement("div", {
+  }, React.createElement("span", null, "Next", React.createElement("span", {
+    className: "next-t"
+  }, ": ", next.title))))), React.createElement("div", {
     id: "panel-Problem",
     role: "tabpanel",
     "aria-labelledby": "tab-Problem",

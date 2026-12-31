@@ -9,8 +9,19 @@ function Header({
   view,
   onNav
 }) {
+  const hdrRef = React.useRef(null);
+  React.useLayoutEffect(() => {
+    const el = hdrRef.current;
+    const set = () => document.documentElement.style.setProperty("--hdr-h", el.offsetHeight + "px");
+    set();
+    if (!("ResizeObserver" in window)) return;
+    const ro = new ResizeObserver(set);
+    ro.observe(el);
+    return () => ro.disconnect();
+  }, []);
   const [navRef, pill, ready] = useSlide('a[aria-current="page"]', view);
   return React.createElement("header", {
+    ref: hdrRef,
     style: {
       position: "sticky",
       top: 0,

@@ -170,7 +170,9 @@ function Shot({
     lime: "var(--surface-lime)"
   }[tone] || "var(--surface-mint)";
   return React.createElement("div", {
+    className: img && img.size ? "shot-whole" : undefined,
     style: {
+      "--whole": img && img.size,
       position: "relative",
       aspectRatio: ratio,
       borderRadius: radius,
@@ -251,7 +253,7 @@ function BigStat({
 function Marquee({
   word,
   tone = "ink",
-  size = "clamp(48px,11vw,118px)"
+  size = "clamp(96px,11vw,118px)"
 }) {
   const inv = tone === "ink";
   const items = Array.from({

@@ -92,7 +92,8 @@ const THEMES = ["All", "Payroll & EOR", "Education", "Brand & web"];
 /* Looping screen recordings: silent mp4, 4–6 seconds, one interaction each (a pay run approved, a variance flagged).
    Put the file beside this page and write its name here, e.g. "clips/global-payroll.mp4". Empty = the image slot shows. */
 /* Real project images, by slug. back/front: the two framed screens on the home-page tile; logo: the company tile;
-   hero: the home hero squircle; lead: the image that opens the case study; process: one per process step. */
+   hero: the home hero squircle; lead: the image that opens the case study; process: one per process step, where size is the file's own
+   width / height so phones can show the whole screen uncropped. */
 const MEDIA = {
   "global-payroll": {
     back:  { src:"img/gp-cycles.webp",   alt:"Pay cycles: UK, Germany, South Africa and Kenya pay groups with their step, owner, deadline and status" },
@@ -102,10 +103,10 @@ const MEDIA = {
     hero:  { src:"img/gp-laptop.webp",   alt:"Global Payroll sign-up screen on a laptop: global payroll in one place" },
     lead:  { src:"img/gp-monitor.webp",  alt:"UK Monthly pay run data table on a desktop monitor" },
     process: [
-      { src:"img/gp-cycles.webp",   alt:"Pay cycles across four countries, each with its own step and deadline" },
-      { src:"img/gp-inputs.webp",   alt:"Employee payroll inputs: salary, bonuses, allowances and deductions for one employee" },
-      { src:"img/gp-comments.webp", alt:"A query raised on a basic salary cell, assigned and answered inside the pay run" },
-      { src:"img/gp-data.webp",     alt:"Pay run data with calculated totals, salary and deduction columns and status for each employee" },
+      { src:"img/gp-cycles.webp",   alt:"Pay cycles across four countries, each with its own step and deadline", size:"1600 / 871" },
+      { src:"img/gp-inputs.webp",   alt:"Employee payroll inputs: salary, bonuses, allowances and deductions for one employee", size:"1400 / 716" },
+      { src:"img/gp-comments.webp", alt:"A query raised on a basic salary cell, assigned and answered inside the pay run", size:"1400 / 722" },
+      { src:"img/gp-data.webp",     alt:"Pay run data with calculated totals, salary and deduction columns and status for each employee", size:"1400 / 762" },
     ],
   },
   "eor-onboarding": {
@@ -115,10 +116,10 @@ const MEDIA = {
     badge: "3+ weeks → self-serve",
     lead:  { src:"img/eor-monitor.webp", alt:"The offboarding request flow on a desktop monitor" },
     process: [
-      { src:"img/eor-dashboard.webp", alt:"Client onboarding home: onboarding 50% complete, with the next tasks to finish" },
-      { src:"img/eor-status.webp",    alt:"An employee's resignation status, under review, from their own profile", pos:"right top" },
-      { src:"img/eor-contracts.webp", alt:"Contracts by stage, from pending and onboarding to offboarding and terminated, with a terminate action" },
-      { src:"img/eor-details.webp",   alt:"Offboarding details warning that the proposed date is earlier than the country's notice period", pos:"right top" },
+      { src:"img/eor-dashboard.webp", alt:"Client onboarding home: onboarding 50% complete, with the next tasks to finish", size:"1400 / 760" },
+      { src:"img/eor-status.webp",    alt:"An employee's resignation status, under review, from their own profile", pos:"right top", size:"1400 / 719" },
+      { src:"img/eor-contracts.webp", alt:"Contracts by stage, from pending and onboarding to offboarding and terminated, with a terminate action", size:"1400 / 763" },
+      { src:"img/eor-details.webp",   alt:"Offboarding details warning that the proposed date is earlier than the country's notice period", pos:"right top", size:"1400 / 756" },
     ],
   },
   "playroll-design-system": {
@@ -128,10 +129,10 @@ const MEDIA = {
     badge: "2 products · 1 system",
     lead:  { src:"img/ds-board.webp",     alt:"Playdough type scale, light and dark colour roles, and every button variant" },
     process: [
-      { src:"img/ds-p-colour.webp",    alt:"Colour roles for light and dark themes: primary, secondary, error, surface and outline" },
-      { src:"img/ds-p-dashboard.webp", alt:"The home dashboard rebuilt on the system, with its spacing and alignment marked" },
-      { src:"img/ds-p-buttons.webp",   alt:"Every button variant, colour and state in the system" },
-      { src:"img/ds-p-offcycle.webp",  alt:"The date picker in use, inside the off-cycle payroll dialog" },
+      { src:"img/ds-p-colour.webp",    alt:"Colour roles for light and dark themes: primary, secondary, error, surface and outline", size:"1200 / 900" },
+      { src:"img/ds-p-dashboard.webp", alt:"The home dashboard rebuilt on the system, with its spacing and alignment marked", size:"1200 / 900" },
+      { src:"img/ds-p-buttons.webp",   alt:"Every button variant, colour and state in the system", size:"1200 / 900" },
+      { src:"img/ds-p-offcycle.webp",  alt:"The date picker in use, inside the off-cycle payroll dialog", size:"1200 / 900" },
     ],
   },
   "asset-scanner": {
@@ -140,10 +141,10 @@ const MEDIA = {
     logo:  { src:"img/adaptit-logo.svg",  alt:"Adapt IT" },
     lead:  { src:"img/as-operations.webp", alt:"The asset dashboard on a wall-mounted screen" },
     process: [
-      { src:"img/as-welcome.webp",  alt:"The scanner app's welcome screen, asking to scan the registration QR code" },
-      { src:"img/as-edit.webp",     alt:"Editing a scanned asset: barcode, type, value, condition, useful life, room and location" },
-      { src:"img/as-assets.webp",   alt:"Asset list with each asset's condition, including missing and damaged flags" },
-      { src:"img/as-charts.webp",   alt:"Dashboard charts: assets by category and building, and asset movement per building over the year" },
+      { src:"img/as-welcome.webp",  alt:"The scanner app's welcome screen, asking to scan the registration QR code", size:"1400 / 933" },
+      { src:"img/as-edit.webp",     alt:"Editing a scanned asset: barcode, type, value, condition, useful life, room and location", size:"1280 / 1173" },
+      { src:"img/as-assets.webp",   alt:"Asset list with each asset's condition, including missing and damaged flags", size:"1280 / 999" },
+      { src:"img/as-charts.webp",   alt:"Dashboard charts: assets by category and building, and asset movement per building over the year", size:"1280 / 960" },
     ],
   },
   "studio": {
@@ -192,10 +193,10 @@ const MEDIA = {
     badge: "6 months → ~1 month",
     lead:  { src:"img/sd-boardroom.webp", alt:"The offers dashboard projected in a boardroom" },
     process: [
-      { src:"img/sd-review.webp",  alt:"One applicant's review: application details, study choices and why each subject did or didn't count toward their APS" },
-      { src:"img/sd-ongoing.webp", alt:"Ongoing applications breakdown: each applicant's stage, status and error reason in real time" },
-      { src:"img/sd-offers.webp",  alt:"Offers dashboard acceptance tracker: accepted, no reply and rejected offers for a qualification" },
-      { src:"img/sd-cohort.webp",  alt:"Cohort quality by faculty and applicant status charts" },
+      { src:"img/sd-review.webp",  alt:"One applicant's review: application details, study choices and why each subject did or didn't count toward their APS", size:"1300 / 858" },
+      { src:"img/sd-ongoing.webp", alt:"Ongoing applications breakdown: each applicant's stage, status and error reason in real time", size:"1300 / 729" },
+      { src:"img/sd-offers.webp",  alt:"Offers dashboard acceptance tracker: accepted, no reply and rejected offers for a qualification", size:"1300 / 806" },
+      { src:"img/sd-cohort.webp",  alt:"Cohort quality by faculty and applicant status charts", size:"1300 / 806" },
     ],
   },
 };

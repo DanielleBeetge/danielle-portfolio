@@ -3,9 +3,19 @@ const { Icon, IconButton, Button } = window.DS;
 const NAV = [["home","work"],["about","about"],["contact","contact"]];
 
 function Header({ view, onNav }) {
+  const hdrRef = React.useRef(null);
+  /* Publishes the header's height, which changes when the nav wraps, so sticky bars can sit right below it. */
+  React.useLayoutEffect(() => {
+    const el = hdrRef.current;
+    const set = () => document.documentElement.style.setProperty("--hdr-h", el.offsetHeight + "px");
+    set();
+    if (!("ResizeObserver" in window)) return;
+    const ro = new ResizeObserver(set); ro.observe(el);
+    return () => ro.disconnect();
+  }, []);
   const [navRef, pill, ready] = useSlide('a[aria-current="page"]', view);
   return (
-    <header style={{ position:"sticky", top:0, zIndex:25, background:"var(--surface-page)" }}>
+    <header ref={hdrRef} style={{ position:"sticky", top:0, zIndex:25, background:"var(--surface-page)" }}>
       <div className="wrap hdr">
         <a href="#/home" onClick={(e)=>{e.preventDefault();onNav("home");}} className="blk mark"
           style={{ textDecoration:"none", border:"none", color:"var(--text-primary)" }}>

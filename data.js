@@ -199,16 +199,20 @@ var MEDIA = {
     },
     process: [{
       src: "img/gp-cycles.webp",
-      alt: "Pay cycles across four countries, each with its own step and deadline"
+      alt: "Pay cycles across four countries, each with its own step and deadline",
+      size: "1600 / 871"
     }, {
       src: "img/gp-inputs.webp",
-      alt: "Employee payroll inputs: salary, bonuses, allowances and deductions for one employee"
+      alt: "Employee payroll inputs: salary, bonuses, allowances and deductions for one employee",
+      size: "1400 / 716"
     }, {
       src: "img/gp-comments.webp",
-      alt: "A query raised on a basic salary cell, assigned and answered inside the pay run"
+      alt: "A query raised on a basic salary cell, assigned and answered inside the pay run",
+      size: "1400 / 722"
     }, {
       src: "img/gp-data.webp",
-      alt: "Pay run data with calculated totals, salary and deduction columns and status for each employee"
+      alt: "Pay run data with calculated totals, salary and deduction columns and status for each employee",
+      size: "1400 / 762"
     }]
   },
   "eor-onboarding": {
@@ -231,18 +235,22 @@ var MEDIA = {
     },
     process: [{
       src: "img/eor-dashboard.webp",
-      alt: "Client onboarding home: onboarding 50% complete, with the next tasks to finish"
+      alt: "Client onboarding home: onboarding 50% complete, with the next tasks to finish",
+      size: "1400 / 760"
     }, {
       src: "img/eor-status.webp",
       alt: "An employee's resignation status, under review, from their own profile",
-      pos: "right top"
+      pos: "right top",
+      size: "1400 / 719"
     }, {
       src: "img/eor-contracts.webp",
-      alt: "Contracts by stage, from pending and onboarding to offboarding and terminated, with a terminate action"
+      alt: "Contracts by stage, from pending and onboarding to offboarding and terminated, with a terminate action",
+      size: "1400 / 763"
     }, {
       src: "img/eor-details.webp",
       alt: "Offboarding details warning that the proposed date is earlier than the country's notice period",
-      pos: "right top"
+      pos: "right top",
+      size: "1400 / 756"
     }]
   },
   "playroll-design-system": {
@@ -265,16 +273,20 @@ var MEDIA = {
     },
     process: [{
       src: "img/ds-p-colour.webp",
-      alt: "Colour roles for light and dark themes: primary, secondary, error, surface and outline"
+      alt: "Colour roles for light and dark themes: primary, secondary, error, surface and outline",
+      size: "1200 / 900"
     }, {
       src: "img/ds-p-dashboard.webp",
-      alt: "The home dashboard rebuilt on the system, with its spacing and alignment marked"
+      alt: "The home dashboard rebuilt on the system, with its spacing and alignment marked",
+      size: "1200 / 900"
     }, {
       src: "img/ds-p-buttons.webp",
-      alt: "Every button variant, colour and state in the system"
+      alt: "Every button variant, colour and state in the system",
+      size: "1200 / 900"
     }, {
       src: "img/ds-p-offcycle.webp",
-      alt: "The date picker in use, inside the off-cycle payroll dialog"
+      alt: "The date picker in use, inside the off-cycle payroll dialog",
+      size: "1200 / 900"
     }]
   },
   "asset-scanner": {
@@ -297,16 +309,20 @@ var MEDIA = {
     },
     process: [{
       src: "img/as-welcome.webp",
-      alt: "The scanner app's welcome screen, asking to scan the registration QR code"
+      alt: "The scanner app's welcome screen, asking to scan the registration QR code",
+      size: "1400 / 933"
     }, {
       src: "img/as-edit.webp",
-      alt: "Editing a scanned asset: barcode, type, value, condition, useful life, room and location"
+      alt: "Editing a scanned asset: barcode, type, value, condition, useful life, room and location",
+      size: "1280 / 1173"
     }, {
       src: "img/as-assets.webp",
-      alt: "Asset list with each asset's condition, including missing and damaged flags"
+      alt: "Asset list with each asset's condition, including missing and damaged flags",
+      size: "1280 / 999"
     }, {
       src: "img/as-charts.webp",
-      alt: "Dashboard charts: assets by category and building, and asset movement per building over the year"
+      alt: "Dashboard charts: assets by category and building, and asset movement per building over the year",
+      size: "1280 / 960"
     }]
   },
   "studio": {
@@ -415,16 +431,20 @@ var MEDIA = {
     },
     process: [{
       src: "img/sd-review.webp",
-      alt: "One applicant's review: application details, study choices and why each subject did or didn't count toward their APS"
+      alt: "One applicant's review: application details, study choices and why each subject did or didn't count toward their APS",
+      size: "1300 / 858"
     }, {
       src: "img/sd-ongoing.webp",
-      alt: "Ongoing applications breakdown: each applicant's stage, status and error reason in real time"
+      alt: "Ongoing applications breakdown: each applicant's stage, status and error reason in real time",
+      size: "1300 / 729"
     }, {
       src: "img/sd-offers.webp",
-      alt: "Offers dashboard acceptance tracker: accepted, no reply and rejected offers for a qualification"
+      alt: "Offers dashboard acceptance tracker: accepted, no reply and rejected offers for a qualification",
+      size: "1300 / 806"
     }, {
       src: "img/sd-cohort.webp",
-      alt: "Cohort quality by faculty and applicant status charts"
+      alt: "Cohort quality by faculty and applicant status charts",
+      size: "1300 / 806"
     }]
   }
 };
